@@ -83,22 +83,6 @@
         .js [data-aos] { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
         .js [data-aos].in { opacity: 1; transform: none; }
 
-        /* Alur logistik 3D */
-        .flow { position: relative; z-index: 10; max-width: 72rem; margin: 0 auto; padding: 5rem 1.5rem 6rem; }
-        .flow h3 { color: #fff; font-weight: 800; font-size: clamp(1.8rem, 4vw, 2.25rem); margin: .5rem 0 .6rem; }
-        .flow > p { color: #94a3b8; max-width: 36rem; line-height: 1.7; }
-        .flow canvas { display: block; width: 100%; height: 420px; margin: .5rem 0 1rem; }
-        .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
-        .step { position: relative; overflow: hidden; border-radius: 1rem; border: 1px solid rgba(148,163,184,.13);
-                background: rgba(15,23,42,.5); padding: 1.2rem; transition: border-color .5s, background .5s; }
-        .step em { display: block; font: normal .72rem 'JetBrains Mono', monospace; color: #60a5fa; margin-bottom: .5rem; }
-        .step b { display: block; color: #fff; font-size: .95rem; }
-        .step span { display: block; color: #94a3b8; font-size: .8rem; margin-top: .25rem; line-height: 1.5; }
-        .step::after { content: ''; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: #3b82f6;
-                       transform: scaleX(0); transform-origin: left; transition: transform .6s; }
-        .step.on { border-color: rgba(96,165,250,.45); background: rgba(30,58,138,.22); }
-        .step.on::after { transform: scaleX(1); }
-        @media (max-width: 767px) { .steps { grid-template-columns: repeat(2, 1fr); } .flow canvas { height: 380px; } }
         @media (prefers-reduced-motion: reduce) {
             .js [data-aos] { opacity: 1; transform: none; transition: none; }
             .animate-ping { animation: none; }
@@ -119,7 +103,7 @@
         @media (max-width: 767px) {
             header { padding-top: 6.5rem !important; padding-bottom: 3rem !important; }
             header a[download], header a[href="#contact"] { width: 100%; text-align: center; }
-            section.py-24, section.py-20, section.flow { padding-top: 4rem; padding-bottom: 4rem; }
+            section.py-24, section.py-20 { padding-top: 4rem; padding-bottom: 4rem; }
             #projects [class*="h-[400px]"] { height: 300px; }
             #experience .tech-card { padding: 1.25rem; }
         }
@@ -175,6 +159,16 @@
             #intro { display: none; }
             header .max-w-6xl > .grid > div > *, header dl { animation: none; }
         }
+    
+        /* ===== Truk 3D di timeline pengalaman ===== */
+        #experience .timeline-line::before { left: 14px; }
+        .road { position: absolute; left: 14px; top: 0; width: 2px; height: 0; z-index: 1;
+                background: linear-gradient(#3b82f6, #22d3ee); box-shadow: 0 0 10px rgba(59,130,246,.55); }
+        .truck { position: absolute; left: -3px; top: 0; width: 36px; height: 62px; z-index: 20; overflow: visible;
+                 pointer-events: none; filter: drop-shadow(0 8px 8px rgba(0,0,0,.6)); will-change: transform; }
+        #experience .timeline-line > div > div:last-child { transition: border-color .5s, box-shadow .5s, background-color .5s; }
+        #experience .timeline-line > div.on > div:last-child { border-color: rgba(96,165,250,.55); box-shadow: 0 18px 44px -26px rgba(59,130,246,.7); }
+        #experience .timeline-line > div.on > div:first-child { background: #3b82f6; border-color: #93c5fd; }
     </style>
 </head>
 <body class="antialiased bg-brand-950 relative">
@@ -361,6 +355,19 @@
             </div>
 
             <div class="relative timeline-line ml-4 md:ml-0">
+                <span class="road" aria-hidden="true"></span>
+                <svg class="truck" viewBox="0 0 36 62" aria-hidden="true">
+                    <g fill="#020617"><rect x="1" y="6" width="5" height="11" rx="2"/><rect x="1" y="22" width="5" height="11" rx="2"/><rect x="2" y="44" width="5" height="10" rx="2"/><rect x="31" y="44" width="4" height="10" rx="2"/></g>
+                    <path d="M27 2 L33 6 L33 40 L27 36 Z" fill="#94a3b8"/>
+                    <path d="M4 36 L27 36 L33 40 L10 40 Z" fill="#64748b"/>
+                    <rect x="4" y="2" width="23" height="34" rx="2" fill="#f1f5f9"/>
+                    <path d="M9 6 V32 M15.5 6 V32 M22 6 V32" stroke="#cbd5e1" stroke-width="1"/>
+                    <path d="M27 40 L32 43 L32 56 L27 54 Z" fill="#1d4ed8"/>
+                    <rect x="5" y="40" width="22" height="14" rx="3" fill="#3b82f6"/>
+                    <path d="M5 54 L27 54 L32 56 L30 60 L8 60 L6 58 Z" fill="#1e40af"/>
+                    <path d="M7 49 H25 L24 53 H8 Z" fill="#0f172a"/>
+                    <circle cx="11" cy="57.5" r="1.6" fill="#fde68a"/><circle cx="26" cy="57.5" r="1.6" fill="#fde68a"/>
+                </svg>
                 <!-- Exp 1 -->
                 <div class="relative pl-14 md:pl-16 mb-12 group" data-aos="fade-up">
                     <div class="absolute left-[7px] md:left-[7px] top-1.5 w-4 h-4 bg-brand-950 border-[3px] border-brand-accent rounded-full z-10 group-hover:bg-brand-accent transition-colors duration-300 shadow-[0_0_10px_rgba(59,130,246,0.5)]"></div>
@@ -658,20 +665,6 @@
         
     </div>
 </section>
-
-    <!-- Alur logistik 3D -->
-    <section class="flow" id="flow" data-aos>
-        <p class="eyebrow">Alur Operasional</p>
-        <h3>Dari Gudang ke <span class="text-brand-accent">Armada</span></h3>
-        <p>Alur yang saya kelola di lapangan, dari barang masuk sampai dimuat ke truk.</p>
-        <canvas id="flow-canvas" role="img" aria-label="Animasi 3D: barang berjalan di konveyor dari inbound, QC, gudang, sampai dimuat ke truk"></canvas>
-        <div class="steps">
-            <div class="step"><em>01</em><b>Inbound</b><span>Penerimaan bahan baku</span></div>
-            <div class="step"><em>02</em><b>Quality Control</b><span>Inspeksi kadar air &amp; patah</span></div>
-            <div class="step"><em>03</em><b>Penyimpanan</b><span>Tata letak &amp; akurasi stok</span></div>
-            <div class="step"><em>04</em><b>Outbound</b><span>Loading ke armada truk</span></div>
-        </div>
-    </section>
 
 <!-- Bagian Tech Stack & Tools (Glowing Grid Design) -->
 <section id="tools" class="py-24 relative z-10 border-t border-brand-800 bg-[#060b19]">
@@ -994,6 +987,32 @@
             sheetBtn.replaceWith(f);
         });
 
+        // Truk mengikuti scroll di timeline; halte yang dilewati menyala
+        const line = document.querySelector('#experience .timeline-line');
+        const lorry = line.querySelector('.truck'), road = line.querySelector('.road');
+        const stops = [...line.querySelectorAll(':scope > div')];
+        const dotY = el => el.offsetTop + el.firstElementChild.offsetTop + el.firstElementChild.offsetHeight / 2;
+        let pos = null, running = false;
+        function drive() {
+            const ys = stops.map(dotY);
+            const goal = Math.min(Math.max(innerHeight * .5 - line.getBoundingClientRect().top, ys[0]), ys[ys.length - 1]);
+            const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+            pos = pos === null || !smooth ? goal : pos + (goal - pos) * .12;
+            if (Math.abs(goal - pos) < .5) pos = goal;
+            lorry.style.transform = 'translateY(' + (pos - 46) + 'px)';   // bagian kabin berhenti di titik halte
+            road.style.height = pos + 'px';
+            let current = 0;
+            ys.forEach((y, i) => { if (pos >= y - 40) current = i; });
+            stops.forEach((el, i) => el.classList.toggle('on', i === current));
+            running = pos !== goal;
+            if (running) requestAnimationFrame(drive);
+        }
+        const wake = () => { if (!running) { running = true; requestAnimationFrame(drive); } };
+        addEventListener('scroll', wake, { passive: true });
+        addEventListener('resize', wake);
+        addEventListener('load', wake);
+        wake();
+
         const bar = document.getElementById('progress');
         addEventListener('scroll', () => {
             bar.style.transform = 'scaleX(' + scrollY / (document.documentElement.scrollHeight - innerHeight) + ')';
@@ -1003,131 +1022,6 @@
         const toggle = open => { menu.classList.toggle('hidden', !open); btn.setAttribute('aria-expanded', open); };
         btn.addEventListener('click', () => toggle(menu.classList.contains('hidden')));
         menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
-    </script>
-    <script type="module">
-        // ===== Alur logistik 3D (canvas, tanpa library) =====
-        const cv = document.getElementById('flow-canvas');
-        const g = cv.getContext('2d');
-        const steps = [...document.querySelectorAll('.step')];
-        const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const PITCH = 0.58;
-        let W = 0, H = 0, S = 1, yaw = -0.42, ox = 0, oy = 0, seen = true;
-
-        const raw = (x, y, z) => {
-            const rx = x * Math.cos(yaw) - z * Math.sin(yaw);
-            const rz = x * Math.sin(yaw) + z * Math.cos(yaw);
-            return [rx, rz * Math.sin(PITCH) - y * Math.cos(PITCH), rz * Math.cos(PITCH) + y * Math.sin(PITCH)];
-        };
-        const P = (x, y, z) => { const p = raw(x, y, z); return [ox + p[0] * S, oy + p[1] * S]; };
-
-        function fit() {
-            const d = Math.min(devicePixelRatio || 1, 2);
-            W = cv.clientWidth; H = cv.clientHeight;
-            cv.width = W * d; cv.height = H * d;
-            g.setTransform(d, 0, 0, d, 0, 0);
-            yaw = W < 640 ? -1.02 : -0.42;          // layar sempit: konveyor dibuat diagonal
-            const pts = [];
-            for (const x of [-10, 11.2]) for (const y of [-.2, 2.8]) for (const z of [-2.8, 1.3]) pts.push(raw(x, y, z));
-            const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
-            const mnx = Math.min(...xs), mxx = Math.max(...xs), mny = Math.min(...ys), mxy = Math.max(...ys);
-            S = Math.min((W - 12) / (mxx - mnx), (H - 24) / (mxy - mny));
-            ox = W / 2 - (mnx + mxx) / 2 * S;
-            oy = H / 2 - (mny + mxy) / 2 * S;
-        }
-
-        function poly(pts, fill, line) {
-            g.beginPath();
-            pts.forEach((p, i) => { const q = P(...p); i ? g.lineTo(...q) : g.moveTo(...q); });
-            g.closePath();
-            if (fill) { g.fillStyle = fill; g.fill(); }
-            if (line) { g.strokeStyle = line; g.lineWidth = 1; g.stroke(); }
-        }
-
-        const COL = {
-            slate: ['#64748b', '#475569', '#334155'],
-            dark:  ['#334155', '#1e293b', '#172033'],
-            blue:  ['#60a5fa', '#2563eb', '#1d4ed8'],
-            white: ['#f1f5f9', '#cbd5e1', '#94a3b8'],
-        };
-        // Balok 3D: hanya sisi yang menghadap kamera yang digambar
-        function box(x, y, z, w, h, d, c) {
-            const a = x - w / 2, b = x + w / 2, e = z - d / 2, f = z + d / 2, t = y + h;
-            const edge = 'rgba(226,232,240,.18)';
-            const sx = Math.sin(yaw) > 0 ? b : a;
-            poly([[sx, y, e], [sx, y, f], [sx, t, f], [sx, t, e]], c[2], edge);
-            poly([[a, y, f], [b, y, f], [b, t, f], [a, t, f]], c[1], edge);
-            poly([[a, t, e], [b, t, e], [b, t, f], [a, t, f]], c[0], edge);
-        }
-
-        const X0 = -9, X1 = 7.2, N = 6, SPEED = 1.7, LEN = X1 - X0;
-        let active = -1;
-
-        function draw(t) {
-            g.clearRect(0, 0, W, H);
-            // lantai grid
-            g.lineWidth = 1;
-            for (let x = -10; x <= 11; x += 1.5) poly([[x, -.2, -2.8], [x, -.2, 1.6]], null, 'rgba(148,163,184,.09)');
-            for (let z = -2.8; z <= 1.7; z += 1.1) poly([[-10, -.2, z], [11.2, -.2, z]], null, 'rgba(148,163,184,.09)');
-
-            // rak gudang di belakang konveyor
-            for (let x = .6; x <= 4.6; x += 1.3) {
-                for (let lv = 0; lv < 3; lv++) {
-                    box(x, lv * .8 - .2, -2.1, 1.15, .08, .9, COL.dark);
-                    if ((lv + Math.round(x)) % 3) box(x, lv * .8 - .12, -2.1, .7, .55, .6, COL.slate);
-                }
-            }
-            // tiang belakang gerbang
-            [-7, -2.5].forEach(x => box(x, -.2, -.95, .14, 2, .14, COL.dark));
-            // konveyor
-            box((X0 + X1) / 2, 0, 0, LEN, .3, 1.3, COL.dark);
-            for (let x = X0 + (t * SPEED % 1); x < X1; x += 1) poly([[x, .31, -.6], [x, .31, .6]], null, 'rgba(96,165,250,.28)');
-
-            // paket, digambar dari belakang ke depan
-            for (let i = N - 1; i >= 0; i--) {
-                const u = (t * SPEED + i * LEN / N) % LEN;
-                const x = X0 + u;
-                const checked = x > -2.5;
-                g.globalAlpha = Math.min(1, u * 1.5, (LEN - u) * 1.5);
-                box(x, .31, 0, .85, .75, .85, checked ? COL.blue : COL.slate);
-                poly([[x - .12, 1.065, -.42], [x + .12, 1.065, -.42], [x + .12, 1.065, .42], [x - .12, 1.065, .42]], 'rgba(255,255,255,.3)');
-                g.globalAlpha = 1;
-            }
-
-            // sinar pemindai QC
-            const scan = .45 + Math.abs(Math.sin(t * 2.4)) * .9;
-            poly([[-2.5, scan, -.95], [-2.5, scan, .95]], null, '#22d3ee');
-            poly([[-2.5, .3, -.95], [-2.5, scan, -.95], [-2.5, scan, .95], [-2.5, .3, .95]], 'rgba(34,211,238,.10)');
-            [-7, -2.5].forEach(x => {
-                box(x, -.2, .95, .14, 2, .14, COL.slate);
-                box(x, 1.8, 0, .3, .16, 2.04, x === -2.5 ? COL.blue : COL.slate);
-            });
-
-            // truk
-            const wheel = (x, z) => {
-                const ring = r => Array.from({ length: 18 }, (_, k) => [x + Math.cos(k / 18 * 6.283) * r, .12 + Math.sin(k / 18 * 6.283) * r, z]);
-                poly(ring(.34), '#020617', '#475569'); poly(ring(.13), '#64748b');
-            };
-            box(8.9, .2, 0, 3.6, .15, 1.4, COL.dark);
-            box(8.5, .35, 0, 2.6, 1.6, 1.5, COL.white);
-            box(10.45, .35, 0, 1, 1.15, 1.4, COL.blue);
-            [7.7, 9, 10.5].forEach(x => wheel(x, .8));
-        }
-
-        function frame(now) {
-            if (!still) requestAnimationFrame(frame);
-            if (!seen) return;
-            const t = still ? 2 : now / 1000;
-            draw(t);
-            // sorot tahap yang sedang dilewati satu paket acuan
-            const x = X0 + (t * SPEED) % LEN;
-            const s = x < -4.5 ? 0 : x < 0 ? 1 : x < 5 ? 2 : 3;
-            if (s !== active) { active = s; steps.forEach((el, i) => el.classList.toggle('on', i === s)); }
-        }
-
-        new ResizeObserver(() => { fit(); draw(2); }).observe(cv);
-        new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(cv);
-        fit();
-        requestAnimationFrame(frame);
     </script>
 </body>
 </html>
