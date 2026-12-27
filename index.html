@@ -9,14 +9,11 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- AOS Animation -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
     <script>
         tailwind.config = {
@@ -45,19 +42,68 @@
     <style>
         body { background-color: #020617; color: #f8fafc; overflow-x: hidden; }
         
-        /* Modern Glass Card */
+        /* Kartu: tenang, garis tipis, sorotan lembut mengikuti kursor */
         .tech-card {
-            background: linear-gradient(145deg, rgba(15, 23, 42, 0.9) 0%, rgba(2, 6, 23, 0.9) 100%);
-            border: 1px solid #1e293b;
-            backdrop-filter: blur(16px);
-            transition: all 0.3s ease;
+            position: relative;
+            background: linear-gradient(160deg, rgba(15,23,42,.82), rgba(2,6,23,.82));
+            border: 1px solid rgba(148,163,184,.13);
+            transition: border-color .35s, box-shadow .35s;
         }
-        .tech-card:hover {
-            border-color: #3b82f6;
-            box-shadow: 0 8px 30px rgba(59, 130, 246, 0.15);
-            transform: translateY(-2px);
+        .tech-card::after {
+            content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+            background: radial-gradient(320px circle at var(--mx,50%) var(--my,0%), rgba(96,165,250,.11), transparent 60%);
+            opacity: 0; transition: opacity .35s;
         }
-        
+        .tech-card:hover { border-color: rgba(96,165,250,.45); box-shadow: 0 18px 40px -24px rgba(59,130,246,.45); }
+        .tech-card:hover::after { opacity: 1; }
+
+        /* Nuansa teknologi: grid halus, label mono, sudut bingkai, progres scroll */
+        .hero-grid {
+            position: absolute; inset: 0; pointer-events: none;
+            background-image: linear-gradient(rgba(148,163,184,.07) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(148,163,184,.07) 1px, transparent 1px);
+            background-size: 56px 56px;
+            -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 72%);
+                    mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 72%);
+        }
+        section h2.uppercase, .eyebrow {
+            font-family: 'JetBrains Mono', monospace; font-weight: 500;
+            font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: #60a5fa;
+        }
+        .corner { position: absolute; width: 22px; height: 22px; border: 0 solid #60a5fa; opacity: .7; }
+        .corner.tl { top: -12px; left: -12px; border-top-width: 1px; border-left-width: 1px; }
+        .corner.tr { top: -12px; right: -12px; border-top-width: 1px; border-right-width: 1px; }
+        .corner.bl { bottom: -12px; left: -12px; border-bottom-width: 1px; border-left-width: 1px; }
+        .corner.br { bottom: -12px; right: -12px; border-bottom-width: 1px; border-right-width: 1px; }
+        .hud { font-family: 'JetBrains Mono', monospace; font-size: .68rem; letter-spacing: .14em; color: #64748b; }
+        #progress { position: fixed; top: 0; left: 0; height: 2px; width: 100%; transform: scaleX(0); transform-origin: left;
+                    background: linear-gradient(90deg, #3b82f6, #22d3ee); z-index: 60; }
+
+        /* Muncul saat scroll */
+        .js [data-aos] { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
+        .js [data-aos].in { opacity: 1; transform: none; }
+
+        /* Alur logistik 3D */
+        .flow { position: relative; z-index: 10; max-width: 72rem; margin: 0 auto; padding: 5rem 1.5rem 6rem; }
+        .flow h3 { color: #fff; font-weight: 800; font-size: clamp(1.8rem, 4vw, 2.25rem); margin: .5rem 0 .6rem; }
+        .flow > p { color: #94a3b8; max-width: 36rem; line-height: 1.7; }
+        .flow canvas { display: block; width: 100%; height: 420px; margin: .5rem 0 1rem; }
+        .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+        .step { position: relative; overflow: hidden; border-radius: 1rem; border: 1px solid rgba(148,163,184,.13);
+                background: rgba(15,23,42,.5); padding: 1.2rem; transition: border-color .5s, background .5s; }
+        .step em { display: block; font: normal .72rem 'JetBrains Mono', monospace; color: #60a5fa; margin-bottom: .5rem; }
+        .step b { display: block; color: #fff; font-size: .95rem; }
+        .step span { display: block; color: #94a3b8; font-size: .8rem; margin-top: .25rem; line-height: 1.5; }
+        .step::after { content: ''; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: #3b82f6;
+                       transform: scaleX(0); transform-origin: left; transition: transform .6s; }
+        .step.on { border-color: rgba(96,165,250,.45); background: rgba(30,58,138,.22); }
+        .step.on::after { transform: scaleX(1); }
+        @media (max-width: 767px) { .steps { grid-template-columns: repeat(2, 1fr); } .flow canvas { height: 380px; } }
+        @media (prefers-reduced-motion: reduce) {
+            .js [data-aos] { opacity: 1; transform: none; transition: none; }
+            .animate-ping { animation: none; }
+        }
+
         /* Timeline specific */
         .timeline-line::before { content: ''; position: absolute; left: 1.15rem; top: 0; bottom: 0; width: 2px; background: #1e293b; z-index: 0; }
         
@@ -66,13 +112,87 @@
         ::-webkit-scrollbar-track { background: #020617; }
         ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
         ::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
+    
+        /* ===== Mode mobile ===== */
+        #tools .tool-grid { gap: .6rem; }
+        #tools .tool-grid > div { width: calc((100% - 1.8rem) / 4); height: auto; aspect-ratio: 1; }
+        @media (max-width: 767px) {
+            header { padding-top: 6.5rem !important; padding-bottom: 3rem !important; }
+            header a[download], header a[href="#contact"] { width: 100%; text-align: center; }
+            section.py-24, section.py-20, section.flow { padding-top: 4rem; padding-bottom: 4rem; }
+            #projects [class*="h-[400px]"] { height: 300px; }
+            #experience .tech-card { padding: 1.25rem; }
+        }
+        @media (min-width: 640px) {
+            #tools .tool-grid { gap: .75rem; }
+            #tools .tool-grid > div { width: calc((100% - 3.75rem) / 6); }
+        }
+        /* ===== Mode desktop ===== */
+        @media (min-width: 1024px) {
+            /* 22 software = 2 baris rapi */
+            #tools .tool-grid > div { width: calc((100% - 7.5rem) / 11); }
+            /* Tentang: kartu keahlian 2 x 2 */
+            #about .space-y-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+            #about .space-y-4 > div { margin: 0; flex-direction: column; }
+            /* Proyek: gambar tetap terlihat saat membaca penjelasan */
+            #projects .grid > div:first-child { position: sticky; top: 7rem; align-self: start; }
+            /* Pengalaman: jabatan di kiri, tugas di kanan */
+            #experience .timeline-line > div > div:last-child { display: grid; grid-template-columns: 300px 1fr; gap: 2rem; align-items: start; }
+            #experience .timeline-line > div > div:last-child > div:first-child { flex-direction: column; justify-content: flex-start; align-items: flex-start; margin: 0; }
+            /* Dashboard Excel: fitur 3 kolom */
+            #excel-project .max-w-4xl { max-width: none; }
+            #excel-project ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+            #excel-project ul > li { margin: 0; }
+        }
+    
+        /* ===== Pembuka: grafik bergerak (selesai +- 2 detik, bisa diketuk untuk lewati) ===== */
+        #intro { position: fixed; inset: 0; z-index: 100; background: #020617; display: flex; flex-direction: column;
+                 align-items: center; justify-content: center; gap: 1.25rem; cursor: pointer;
+                 animation: intro-out .55s ease 1.6s forwards; }
+        #intro svg { width: min(340px, 72vw); height: auto; overflow: visible; }
+        #intro rect { fill: rgba(59,130,246,.2); transform-box: fill-box; transform-origin: bottom;
+                      animation: intro-grow .8s cubic-bezier(.2,.8,.2,1) both; }
+        #intro .line { fill: none; stroke: url(#intro-grad); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+                       stroke-dasharray: 1; stroke-dashoffset: 1; animation: intro-draw 1.1s cubic-bezier(.6,0,.2,1) .3s forwards; }
+        #intro circle { fill: #22d3ee; opacity: 0; animation: intro-fade .25s ease 1.3s forwards; }
+        #intro p { font-family: 'JetBrains Mono', monospace; font-size: .72rem; letter-spacing: .4em; color: #94a3b8;
+                   animation: intro-fade .8s ease .2s both; }
+        @keyframes intro-grow { from { transform: scaleY(0); } }
+        @keyframes intro-draw { to { stroke-dashoffset: 0; } }
+        @keyframes intro-fade { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes intro-out { to { opacity: 0; visibility: hidden; } }
+        /* isi hero muncul bergantian setelah grafik */
+        header .max-w-6xl > .grid > div > *, header dl { animation: rise .8s cubic-bezier(.2,.8,.2,1) 1.7s both; }
+        header .max-w-6xl > .grid > div > :nth-child(2) { animation-delay: 1.77s; }
+        header .max-w-6xl > .grid > div > :nth-child(3) { animation-delay: 1.84s; }
+        header .max-w-6xl > .grid > div > :nth-child(4) { animation-delay: 1.91s; }
+        header .max-w-6xl > .grid > div > :nth-child(n+5) { animation-delay: 1.98s; }
+        header dl { animation-delay: 2.05s; }
+        @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+        .skip-intro #intro { display: none; }
+        .skip-intro header .max-w-6xl > .grid > div > *, .skip-intro header dl { animation-delay: 0s; }
+        @media (prefers-reduced-motion: reduce) {
+            #intro { display: none; }
+            header .max-w-6xl > .grid > div > *, header dl { animation: none; }
+        }
     </style>
 </head>
-<body class="antialiased bg-brand-950 bg-tech-grid bg-fixed relative">
+<body class="antialiased bg-brand-950 relative">
+    <!-- Pembuka: grafik dekoratif -->
+    <div id="intro" aria-hidden="true">
+        <svg viewBox="0 0 320 120">
+            <defs><linearGradient id="intro-grad" gradientUnits="userSpaceOnUse" x1="0" x2="320" y1="0" y2="0"><stop stop-color="#3b82f6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+            <rect x="8" y="98" width="22" height="22" rx="3" style="animation-delay:0.00s"/><rect x="48" y="86" width="22" height="34" rx="3" style="animation-delay:0.07s"/><rect x="88" y="92" width="22" height="28" rx="3" style="animation-delay:0.14s"/><rect x="128" y="72" width="22" height="48" rx="3" style="animation-delay:0.21s"/><rect x="168" y="78" width="22" height="42" rx="3" style="animation-delay:0.28s"/><rect x="208" y="58" width="22" height="62" rx="3" style="animation-delay:0.35s"/><rect x="248" y="46" width="22" height="74" rx="3" style="animation-delay:0.42s"/><rect x="288" y="28" width="22" height="92" rx="3" style="animation-delay:0.49s"/>
+            <path class="line" pathLength="1" d="M19 88 L59 74 L99 80 L139 58 L179 64 L219 40 L259 30 L299 10"/>
+            <circle cx="299" cy="10" r="4.5"/>
+        </svg>
+        <p>FACHRI.DEV</p>
+    </div>
+
+
+    <div id="progress"></div>
 
     <!-- Ambient Glow (Background Lights) -->
-    <div class="fixed top-[-10%] left-[-10%] w-[40vw] h-[40vw] bg-blue-600/10 rounded-full blur-[100px] pointer-events-none z-0"></div>
-    <div class="fixed bottom-[-10%] right-[-10%] w-[30vw] h-[30vw] bg-cyan-600/10 rounded-full blur-[100px] pointer-events-none z-0"></div>
 
     <!-- Floating WhatsApp (Premium Redesign) -->
     <div class="fixed bottom-6 right-6 z-50 flex items-center justify-end">
@@ -96,68 +216,226 @@
                 </div>
                 FACHRI<span class="text-brand-accent font-medium">.DEV</span>
             </a>
-            <div class="hidden md:flex gap-8 text-sm font-semibold text-slate-400">
+            <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-400">
                 <a href="#about" class="hover:text-white transition-colors">Tentang</a>
-                <a href="#projects" class="hover:text-white transition-colors">SF Tech</a>
                 <a href="#experience" class="hover:text-white transition-colors">Pengalaman</a>
+                <a href="#projects" class="hover:text-white transition-colors">Proyek</a>
                 <a href="#education" class="hover:text-white transition-colors">Pendidikan</a>
+                <a href="#contact" class="hover:text-white transition-colors">Kontak</a>
+                <a href="CV_Fachri_Rizki.pdf" download class="px-4 py-2 rounded-lg bg-brand-accent text-white hover:bg-blue-600">Unduh CV</a>
             </div>
+            <button id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" class="md:hidden w-10 h-10 rounded-lg border border-brand-800 text-slate-200"><i class="fas fa-bars"></i></button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden max-w-6xl mx-auto px-6 pt-3 text-sm font-semibold text-slate-300">
+            <a href="#about" class="block py-3">Tentang</a>
+            <a href="#experience" class="block py-3">Pengalaman</a>
+            <a href="#projects" class="block py-3">Proyek</a>
+            <a href="#education" class="block py-3">Pendidikan</a>
+            <a href="#contact" class="block py-3">Kontak</a>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <header class="min-h-screen flex items-center justify-center pt-24 pb-12 relative z-10">
-        <div class="max-w-6xl mx-auto px-6 flex flex-col-reverse md:flex-row items-center gap-12 lg:gap-20">
-            <div class="flex-1 text-center md:text-left" data-aos="fade-up">
-                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-brand-800 bg-brand-900/50 text-slate-300 text-sm font-semibold mb-8 backdrop-blur-sm">
-                    <span class="relative flex h-2.5 w-2.5">
-                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
-                    </span>
-                    Tersedia untuk Peluang Baru
+    <header class="relative z-10 pt-32 pb-20">
+        <div class="hero-grid"></div>
+        <div class="relative max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-[1.5fr_1fr] gap-12 items-center">
+                <div class="order-2 md:order-1">
+                    <p class="eyebrow mb-4">Full-Stack Web Developer · Operasional &amp; Logistik</p>
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-white leading-tight tracking-tight mb-5">Fachri Rizki Fadillah</h1>
+                    <p class="text-xl text-slate-200 font-semibold mb-4">Mengubah masalah operasional menjadi solusi <span class="text-brand-accent">teknologi</span>.</p>
+                    <p class="text-slate-400 leading-relaxed max-w-xl mb-8">Pengembang web dengan pengalaman 5+ tahun di logistik, quality control, dan infrastruktur IT. Terbiasa memahami proses di lapangan, lalu membangun sistem yang membuatnya lebih rapi dan terukur.</p>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="CV_Fachri_Rizki.pdf" download class="px-6 py-3 rounded-lg bg-brand-accent text-white font-bold hover:bg-blue-600 transition-colors"><i class="fas fa-download mr-2"></i>Unduh CV</a>
+                        <a href="#contact" class="px-6 py-3 rounded-lg border border-brand-800 text-white font-bold hover:border-brand-accent transition-colors">Hubungi Saya</a>
+                    </div>
+                    <p class="mt-6 text-sm text-slate-400"><span class="inline-block w-2 h-2 rounded-full bg-green-500 mr-2"></span>Tersedia untuk peluang baru · Cianjur, Jawa Barat</p>
                 </div>
-                
-                <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6 leading-[1.15] tracking-tight">
-                    Mengubah Masalah <br class="hidden md:block" />
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-cyan-400">Operasional</span> 
-                    menjadi <br class="hidden md:block" /> 
-                    Solusi <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-cyan-400">Teknologi</span>.
-                </h1>
-                
-                <p class="text-slate-400 mb-10 max-w-lg mx-auto md:mx-0 text-lg leading-relaxed font-medium">
-                    Halo, saya <span class="text-white font-bold">Fachri Rizki Fadillah</span>. Pengembang Web Full-Stack dengan 5+ tahun pengalaman mendalam di bidang logistik, QC, dan infrastruktur IT.
-                </p>
-                
-                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-                    <a href="#projects" class="px-8 py-3.5 bg-brand-accent text-white font-bold rounded-xl hover:bg-blue-600 hover:shadow-[0_0_20px_rgba(59,130,246,0.4)] transition-all flex items-center justify-center gap-2">
-                        <i class="fas fa-rocket"></i> Lihat Proyek SF Tech
-                    </a>
-                    <a href="CV_Fachri_Rizki.pdf" download class="px-8 py-3.5 bg-brand-900 border border-brand-800 text-white font-bold rounded-xl hover:border-brand-accent transition-all flex items-center justify-center gap-2">
-                        <i class="fas fa-file-download text-brand-accent"></i> Unduh CV
-                    </a>
+                <div class="order-1 md:order-2 flex justify-center md:justify-end">
+                    <div class="relative w-56 h-64 md:w-72 md:h-80">
+                        <span class="corner tl"></span><span class="corner br"></span>
+                        <div class="relative w-full h-full rounded-2xl overflow-hidden border border-brand-800 bg-brand-900 flex items-center justify-center text-4xl font-bold text-slate-600">
+                            FR<img src="fotosya.jpg" alt="Fachri Rizki Fadillah" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()">
+                        </div>
+                    </div>
                 </div>
             </div>
-            
-            <div class="flex-1 flex justify-center lg:justify-end" data-aos="fade-left" data-aos-delay="100">
-                <div class="relative w-64 h-64 md:w-80 md:h-80 group">
-                    <div class="absolute inset-0 bg-gradient-to-tr from-brand-accent to-cyan-500 rounded-3xl blur-[30px] opacity-20 group-hover:opacity-40 transition-opacity duration-700"></div>
-                    <!-- Frame ala Dashboard SF Tech -->
-                    <div class="relative w-full h-full rounded-3xl border border-brand-800 bg-brand-900 p-2 shadow-2xl overflow-hidden tech-card z-10">
-                        <div class="absolute top-4 left-4 flex gap-1.5 z-20">
-                            <div class="w-2.5 h-2.5 rounded-full bg-slate-600"></div>
-                            <div class="w-2.5 h-2.5 rounded-full bg-slate-600"></div>
-                            <div class="w-2.5 h-2.5 rounded-full bg-slate-600"></div>
+            <dl class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-px bg-brand-800 border border-brand-800 rounded-xl overflow-hidden">
+                <div class="bg-brand-950 p-4"><dt class="text-2xl font-extrabold text-white">5+ tahun</dt><dd class="text-xs text-slate-400 mt-1 leading-snug">Pengalaman operasional &amp; IT</dd></div>
+                <div class="bg-brand-950 p-4"><dt class="text-2xl font-extrabold text-white">50+ truk</dt><dd class="text-xs text-slate-400 mt-1 leading-snug">Rute harian yang direncanakan</dd></div>
+                <div class="bg-brand-950 p-4"><dt class="text-2xl font-extrabold text-white">95%</dt><dd class="text-xs text-slate-400 mt-1 leading-snug">Capaian on-time delivery</dd></div>
+                <div class="bg-brand-950 p-4"><dt class="text-2xl font-extrabold text-white">15%</dt><dd class="text-xs text-slate-400 mt-1 leading-snug">Pemangkasan waktu di jalan</dd></div>
+            </dl>
+        </div>
+    </header>
+
+    <!-- About & Kompetensi -->
+    <section id="about" class="py-20 relative z-10 bg-brand-900/30 border-y border-brand-800">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- Deskripsi -->
+                <div data-aos="fade-right">
+                    <h2 class="text-slate-400 text-sm font-bold uppercase tracking-wider mb-2">Latar Belakang</h2>
+                    <h3 class="text-3xl font-extrabold text-white mb-6">Tentang <span class="text-brand-accent">Saya</span></h3>
+                    
+                    <div class="text-slate-400 leading-relaxed space-y-6 text-lg">
+                        <p>
+                            Berawal dari pendidikan <strong class="text-white">Teknik Komputer & Jaringan</strong>, saya membangun karir dengan menyelami dunia operasional secara langsung. Mengelola manajemen <strong class="text-white">Quality Control</strong> hingga sistem logistik 50+ armada truk mengajarkan saya tentang efisiensi proses bisnis dan penyelesaian masalah di lapangan.
+                        </p>
+                        <p>
+                            Hari ini, saya memadukan wawasan operasional tersebut dengan keahlian pengembangan perangkat lunak (Web Development). Fokus saya adalah merancang sistem <i>back-end</i> yang kokoh dan <i>front-end</i> yang intuitif untuk mengotomatisasi pekerjaan administratif dan operasional yang kompleks.
+                        </p>
+                    </div>
+                    
+                    <div class="mt-8 pt-8 border-t border-brand-800 flex flex-col gap-4">
+                        <a href="mailto:fachririzki1709@gmail.com" class="flex items-center gap-4 text-slate-300 hover:text-brand-accent transition-colors w-fit">
+                            <div class="w-10 h-10 rounded-lg bg-brand-900 border border-brand-800 flex items-center justify-center"><i class="fas fa-envelope text-brand-accent"></i></div>
+                            <span class="font-medium">fachririzki1709@gmail.com</span>
+                        </a>
+                        <div class="flex items-center gap-4 text-slate-300">
+                            <div class="w-10 h-10 rounded-lg bg-brand-900 border border-brand-800 flex items-center justify-center"><i class="fas fa-map-marker-alt text-brand-accent"></i></div>
+                            <span class="font-medium">Cianjur, West Java, Indonesia</span>
                         </div>
-                        <img src="fotosya.jpg" alt="Fachri Rizki Fadillah" class="w-full h-full object-cover rounded-2xl transition-all duration-700">
+                    </div>
+                </div>
+                
+                <!-- Kompetensi Cards -->
+                <div class="flex flex-col justify-center" data-aos="fade-left">
+                    <h2 class="text-slate-400 text-sm font-bold uppercase tracking-wider mb-6">Area Keahlian Utama</h2>
+                    
+                    <div class="space-y-4">
+                        <!-- Card 1 -->
+                        <div class="tech-card p-6 rounded-2xl flex items-start gap-5">
+                            <div class="w-14 h-14 shrink-0 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-brand-accent">
+                                <i class="fas fa-code text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-white mb-2">Web Development</h4>
+                                <p class="text-slate-400 text-sm leading-relaxed">Merancang aplikasi web Full-Stack modern menggunakan JavaScript, Node.js, Express, MongoDB, MySQL, Socket.io, dan Leaflet.js.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Card 2 -->
+                        <div class="tech-card p-6 rounded-2xl flex items-start gap-5">
+                            <div class="w-14 h-14 shrink-0 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-brand-accent">
+                                <i class="fas fa-truck-loading text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-white mb-2">Operasional & Logistik</h4>
+                                <p class="text-slate-400 text-sm leading-relaxed">Pengalaman mendalam dengan SAP ERP, TMS (Transportation Management System), Inbound/Outbound Gudang, Quality Control (QC), dan Fleet Routing.</p>
+                            </div>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="tech-card p-6 rounded-2xl flex items-start gap-5">
+                            <div class="w-14 h-14 shrink-0 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-brand-accent">
+                                <i class="fas fa-network-wired text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-white mb-2">IT Support & Infrastruktur</h4>
+                                <p class="text-slate-400 text-sm leading-relaxed">Troubleshooting Hardware & Software (PC/Mobile), manajemen jaringan Mikrotik & Cisco, serta virtualisasi server dengan VMWare/VirtualBox.</p>
+                            </div>
+                        </div>
+                       <!-- Card 4 (BARU: Desain & Administrasi Office) -->
+                        <div class="tech-card p-6 rounded-2xl flex items-start gap-5" data-aos="fade-up" data-aos-delay="100">
+                            <div class="w-14 h-14 shrink-0 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-brand-accent">
+                                <i class="fas fa-pen-nib text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-white mb-2">Desain Grafis & Administrasi</h4>
+                                <p class="text-slate-400 text-sm leading-relaxed">Pembuatan desain materi promosi dan dokumentasi visual. Bersertifikasi dan mahir dalam pengoperasian Microsoft Office Suite & Google Workspace untuk keperluan administratif tingkat lanjut.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-    </header>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section id="experience" class="py-24 relative z-10">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-slate-400 text-sm font-bold uppercase tracking-wider mb-2">Riwayat Karir</h2>
+                <h3 class="text-3xl md:text-4xl font-extrabold text-white">Pengalaman <span class="text-brand-accent">Kerja</span></h3>
+            </div>
+
+            <div class="relative timeline-line ml-4 md:ml-0">
+                <!-- Exp 1 -->
+                <div class="relative pl-14 md:pl-16 mb-12 group" data-aos="fade-up">
+                    <div class="absolute left-[7px] md:left-[7px] top-1.5 w-4 h-4 bg-brand-950 border-[3px] border-brand-accent rounded-full z-10 group-hover:bg-brand-accent transition-colors duration-300 shadow-[0_0_10px_rgba(59,130,246,0.5)]"></div>
+                    <div class="tech-card p-6 md:p-8 rounded-2xl">
+                        <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4 gap-3">
+                            <div>
+                                <h4 class="text-xl font-bold text-white">Koordinator Inbound & Outbound</h4>
+                                <h5 class="text-brand-accent font-medium mt-1">PT Sindang Asih Makmur</h5>
+                            </div>
+                            <span class="inline-block px-3 py-1 bg-brand-900 border border-brand-800 text-slate-300 text-sm font-medium rounded-lg whitespace-nowrap">Apr 2025 - Apr 2026</span>
+                        </div>
+                        <ul class="space-y-2 text-slate-400 text-sm leading-relaxed">
+                            <li class="flex items-start gap-3"><i class="fas fa-check text-brand-accent mt-1 text-xs"></i> Mengatur penerimaan bahan baku beras dan inspeksi QC awal (kadar air & patah).</li>
+                            <li class="flex items-start gap-3"><i class="fas fa-check text-brand-accent mt-1 text-xs"></i> Memastikan kelancaran alur stok ke area mesin penggilingan agar produksi optimal.</li>
+                            <li class="flex items-start gap-3"><i class="fas fa-check text-brand-accent mt-1 text-xs"></i> Mengawasi tata letak penyimpanan dan memimpin proses loading/outbound ke armada truk.</li>
+                            <li class="flex items-start gap-3"><i class="fas fa-check text-brand-accent mt-1 text-xs"></i> Merekap data harian & kalibrasi timbangan digital untuk menjaga akurasi stok gudang.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Exp 2 -->
+                <div class="relative pl-14 md:pl-16 mb-12 group" data-aos="fade-up">
+                    <div class="absolute left-[7px] md:left-[7px] top-1.5 w-4 h-4 bg-brand-950 border-[3px] border-brand-accent rounded-full z-10 group-hover:bg-brand-accent transition-colors duration-300 shadow-[0_0_10px_rgba(59,130,246,0.5)]"></div>
+                    <div class="tech-card p-6 md:p-8 rounded-2xl">
+                        <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4 gap-3">
+                            <div>
+                                <h4 class="text-xl font-bold text-white">Admin Transport & Planner Penjaluran</h4>
+                                <h5 class="text-brand-accent font-medium mt-1">PT Cianjur Alam Utama (Wings Group)</h5>
+                            </div>
+                            <span class="inline-block px-3 py-1 bg-brand-900 border border-brand-800 text-slate-300 text-sm font-medium rounded-lg whitespace-nowrap">Nov 2021 - Feb 2025</span>
+                        </div>
+                        <ul class="space-y-2 text-slate-400 text-sm leading-relaxed">
+                            <li class="flex items-start gap-3"><i class="fas fa-check text-brand-accent mt-1 text-xs"></i> <span>Merencanakan rute harian untuk 50+ truk; memangkas waktu di jalan 15% & mencapai 95% <i>on-time delivery</i>.</span></li>
+                            <li class="flex items-start gap-3"><i class="fas fa-check text-brand-accent mt-1 text-xs"></i> Melacak pergerakan armada secara real-time via SAP ERP dan sistem TMS.</li>
+                            <li class="flex items-start gap-3"><i class="fas fa-check text-brand-accent mt-1 text-xs"></i> Verifikasi dokumen jalan (Delivery Order) dan merekap efisiensi pemakaian BBM operasional bulanan.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Exp 3 -->
+                <div class="relative pl-14 md:pl-16 mb-12 group" data-aos="fade-up">
+                    <div class="absolute left-[7px] md:left-[7px] top-1.5 w-4 h-4 bg-brand-950 border-[3px] border-brand-800 rounded-full z-10 group-hover:border-brand-accent transition-colors duration-300"></div>
+                    <div class="p-6 md:p-8 rounded-2xl border border-transparent hover:border-brand-800 hover:bg-brand-900/30 transition-all">
+                        <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-3 gap-3">
+                            <div>
+                                <h4 class="text-lg font-bold text-slate-200">Teknisi Handphone</h4>
+                                <h5 class="text-slate-400 text-sm font-medium mt-1">PT Unicom Care (Divisi Xiaomi)</h5>
+                            </div>
+                            <span class="text-slate-500 text-xs font-medium">Des 2020 - Okt 2021</span>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed">Bertanggung jawab atas <i>troubleshooting</i> kerusakan hardware/software HP, melakukan Quality Control akhir unit servis, dan manajemen pencatatan stok <i>spare part</i>.</p>
+                    </div>
+                </div>
+
+                 <!-- Exp 4 -->
+                 <div class="relative pl-14 md:pl-16 group" data-aos="fade-up">
+                    <div class="absolute left-[7px] md:left-[7px] top-1.5 w-4 h-4 bg-brand-950 border-[3px] border-brand-800 rounded-full z-10 group-hover:border-brand-accent transition-colors duration-300"></div>
+                    <div class="p-6 md:p-8 rounded-2xl border border-transparent hover:border-brand-800 hover:bg-brand-900/30 transition-all">
+                        <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-3 gap-3">
+                            <div>
+                                <h4 class="text-lg font-bold text-slate-200">Design Graphic</h4>
+                                <h5 class="text-slate-400 text-sm font-medium mt-1">Yayasan Kaisar Padjajaran</h5>
+                            </div>
+                            <span class="text-slate-500 text-xs font-medium">Agu 2019 - Nov 2020</span>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed">Memproduksi desain materi visual promosi yayasan dan melakukan proses editing untuk dokumentasi kegiatan (foto dan video).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- Bagian Showcase Proyek Utama (SF Tech) -->
 <section id="projects" class="py-24 relative z-10 border-t border-brand-800 bg-brand-950">
-    <div class="max-w-7xl mx-auto px-6">
+    <div class="max-w-6xl mx-auto px-6">
         
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             
@@ -275,6 +553,7 @@
         
     </div>
 </section>
+
 <!-- Bagian Showcase Proyek Excel (Preview Atas, Penjelasan Detail Bawah bergaya SF Tech) -->
 <section id="excel-project" class="py-24 relative z-10 border-t border-brand-800 bg-brand-950">
     <div class="max-w-6xl mx-auto px-6">
@@ -297,15 +576,11 @@
             </div>
             
                         <!-- Wadah Iframe Preview -->
-            <div class="relative w-full h-[500px] md:h-[650px] bg-white">
+            <div class="relative w-full h-56 bg-brand-900">
                 <!-- URL telah diperbarui menggunakan domain fachri-dev.onrender.com dan nama file yang benar -->
-                <iframe src="https://view.officeapps.live.com/op/embed.aspx?src=https://fachri-dev.onrender.com/Logistics_Dashboard_Grafik.xlsx&wdHideGridlines=True&wdHideHeaders=True" 
-                        width="100%" 
-                        height="100%" 
-                        frameborder="0"
-                        title="Excel Preview">
-                </iframe>
+                <button type="button" id="load-sheet" data-src="https://view.officeapps.live.com/op/embed.aspx?src=https://fachri-dev.onrender.com/Logistics_Dashboard_Grafik.xlsx&wdHideGridlines=True&wdHideHeaders=True" class="absolute inset-0 w-full h-full bg-brand-900 text-white font-bold hover:bg-brand-800 transition-colors"><i class="fas fa-table mr-2 text-brand-accent"></i>Tampilkan preview dashboard</button>
             </div>
+        </div>
 
 
         <!-- Bagian BAWAH: Penjelasan Detail Bergaya SF Tech -->
@@ -382,92 +657,25 @@
         </div>
         
     </div>
-</section>  
-    <!-- About & Kompetensi -->
-    <section id="about" class="py-20 relative z-10 bg-brand-900/30 border-y border-brand-800">
-        <div class="max-w-6xl mx-auto px-6">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
-                <!-- Deskripsi -->
-                <div data-aos="fade-right">
-                    <h2 class="text-slate-400 text-sm font-bold uppercase tracking-wider mb-2">Latar Belakang</h2>
-                    <h3 class="text-3xl font-extrabold text-white mb-6">Tentang <span class="text-brand-accent">Saya</span></h3>
-                    
-                    <div class="text-slate-400 leading-relaxed space-y-6 text-lg">
-                        <p>
-                            Berawal dari pendidikan <strong class="text-white">Teknik Komputer & Jaringan</strong>, saya membangun karir dengan menyelami dunia operasional secara langsung. Mengelola manajemen <strong class="text-white">Quality Control</strong> hingga sistem logistik 50+ armada truk mengajarkan saya tentang efisiensi proses bisnis dan penyelesaian masalah di lapangan.
-                        </p>
-                        <p>
-                            Hari ini, saya memadukan wawasan operasional tersebut dengan keahlian pengembangan perangkat lunak (Web Development). Fokus saya adalah merancang sistem <i>back-end</i> yang kokoh dan <i>front-end</i> yang intuitif untuk mengotomatisasi pekerjaan administratif dan operasional yang kompleks.
-                        </p>
-                    </div>
-                    
-                    <div class="mt-8 pt-8 border-t border-brand-800 flex flex-col gap-4">
-                        <a href="mailto:fachririzki1709@gmail.com" class="flex items-center gap-4 text-slate-300 hover:text-brand-accent transition-colors w-fit">
-                            <div class="w-10 h-10 rounded-lg bg-brand-900 border border-brand-800 flex items-center justify-center"><i class="fas fa-envelope text-brand-accent"></i></div>
-                            <span class="font-medium">fachririzki1709@gmail.com</span>
-                        </a>
-                        <div class="flex items-center gap-4 text-slate-300">
-                            <div class="w-10 h-10 rounded-lg bg-brand-900 border border-brand-800 flex items-center justify-center"><i class="fas fa-map-marker-alt text-brand-accent"></i></div>
-                            <span class="font-medium">Cianjur, West Java, Indonesia</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Kompetensi Cards -->
-                <div class="flex flex-col justify-center" data-aos="fade-left">
-                    <h2 class="text-slate-400 text-sm font-bold uppercase tracking-wider mb-6">Area Keahlian Utama</h2>
-                    
-                    <div class="space-y-4">
-                        <!-- Card 1 -->
-                        <div class="tech-card p-6 rounded-2xl flex items-start gap-5">
-                            <div class="w-14 h-14 shrink-0 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-brand-accent">
-                                <i class="fas fa-code text-2xl"></i>
-                            </div>
-                            <div>
-                                <h4 class="text-lg font-bold text-white mb-2">Web Development</h4>
-                                <p class="text-slate-400 text-sm leading-relaxed">Merancang aplikasi web Full-Stack modern menggunakan JavaScript, Node.js, Express, MongoDB, MySQL, Socket.io, dan Leaflet.js.</p>
-                            </div>
-                        </div>
-                        
-                        <!-- Card 2 -->
-                        <div class="tech-card p-6 rounded-2xl flex items-start gap-5">
-                            <div class="w-14 h-14 shrink-0 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-brand-accent">
-                                <i class="fas fa-truck-loading text-2xl"></i>
-                            </div>
-                            <div>
-                                <h4 class="text-lg font-bold text-white mb-2">Operasional & Logistik</h4>
-                                <p class="text-slate-400 text-sm leading-relaxed">Pengalaman mendalam dengan SAP ERP, TMS (Transportation Management System), Inbound/Outbound Gudang, Quality Control (QC), dan Fleet Routing.</p>
-                            </div>
-                        </div>
+</section>
 
-                        <!-- Card 3 -->
-                        <div class="tech-card p-6 rounded-2xl flex items-start gap-5">
-                            <div class="w-14 h-14 shrink-0 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-brand-accent">
-                                <i class="fas fa-network-wired text-2xl"></i>
-                            </div>
-                            <div>
-                                <h4 class="text-lg font-bold text-white mb-2">IT Support & Infrastruktur</h4>
-                                <p class="text-slate-400 text-sm leading-relaxed">Troubleshooting Hardware & Software (PC/Mobile), manajemen jaringan Mikrotik & Cisco, serta virtualisasi server dengan VMWare/VirtualBox.</p>
-                            </div>
-                        </div>
-                       <!-- Card 4 (BARU: Desain & Administrasi Office) -->
-                        <div class="tech-card p-6 rounded-2xl flex items-start gap-5" data-aos="fade-up" data-aos-delay="100">
-                            <div class="w-14 h-14 shrink-0 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-brand-accent">
-                                <i class="fas fa-pen-nib text-2xl"></i>
-                            </div>
-                            <div>
-                                <h4 class="text-lg font-bold text-white mb-2">Desain Grafis & Administrasi</h4>
-                                <p class="text-slate-400 text-sm leading-relaxed">Pembuatan desain materi promosi dan dokumentasi visual. Bersertifikasi dan mahir dalam pengoperasian Microsoft Office Suite & Google Workspace untuk keperluan administratif tingkat lanjut.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <!-- Alur logistik 3D -->
+    <section class="flow" id="flow" data-aos>
+        <p class="eyebrow">Alur Operasional</p>
+        <h3>Dari Gudang ke <span class="text-brand-accent">Armada</span></h3>
+        <p>Alur yang saya kelola di lapangan, dari barang masuk sampai dimuat ke truk.</p>
+        <canvas id="flow-canvas" role="img" aria-label="Animasi 3D: barang berjalan di konveyor dari inbound, QC, gudang, sampai dimuat ke truk"></canvas>
+        <div class="steps">
+            <div class="step"><em>01</em><b>Inbound</b><span>Penerimaan bahan baku</span></div>
+            <div class="step"><em>02</em><b>Quality Control</b><span>Inspeksi kadar air &amp; patah</span></div>
+            <div class="step"><em>03</em><b>Penyimpanan</b><span>Tata letak &amp; akurasi stok</span></div>
+            <div class="step"><em>04</em><b>Outbound</b><span>Loading ke armada truk</span></div>
         </div>
     </section>
+
 <!-- Bagian Tech Stack & Tools (Glowing Grid Design) -->
 <section id="tools" class="py-24 relative z-10 border-t border-brand-800 bg-[#060b19]">
-    <div class="max-w-7xl mx-auto px-6">
+    <div class="max-w-6xl mx-auto px-6">
         
         <!-- Header Section -->
         <div class="text-center mb-16" data-aos="fade-up">
@@ -480,7 +688,7 @@
 
         <!-- Wadah Grid Tools -->
         <!-- Menggunakan flex-wrap agar responsif rapi di HP maupun Desktop -->
-        <div class="flex flex-wrap justify-center gap-4 sm:gap-5 md:gap-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="tool-grid flex flex-wrap justify-center gap-4 sm:gap-5 md:gap-6" data-aos="fade-up" data-aos-delay="100">
             
             <!-- BARIS 1: Web Development & Networking -->
             
@@ -623,86 +831,6 @@
         </div>
     </div>
 </section>
-    <!-- Experience Timeline -->
-    <section id="experience" class="py-24 relative z-10">
-        <div class="max-w-4xl mx-auto px-6">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <h2 class="text-slate-400 text-sm font-bold uppercase tracking-wider mb-2">Riwayat Karir</h2>
-                <h3 class="text-3xl md:text-4xl font-extrabold text-white">Pengalaman <span class="text-brand-accent">Kerja</span></h3>
-            </div>
-
-            <div class="relative timeline-line ml-4 md:ml-0">
-                <!-- Exp 1 -->
-                <div class="relative pl-14 md:pl-16 mb-12 group" data-aos="fade-up">
-                    <div class="absolute left-[7px] md:left-[7px] top-1.5 w-4 h-4 bg-brand-950 border-[3px] border-brand-accent rounded-full z-10 group-hover:bg-brand-accent transition-colors duration-300 shadow-[0_0_10px_rgba(59,130,246,0.5)]"></div>
-                    <div class="tech-card p-6 md:p-8 rounded-2xl">
-                        <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4 gap-3">
-                            <div>
-                                <h4 class="text-xl font-bold text-white">Koordinator Inbound & Outbound</h4>
-                                <h5 class="text-brand-accent font-medium mt-1">PT Sindang Asih Makmur</h5>
-                            </div>
-                            <span class="inline-block px-3 py-1 bg-brand-900 border border-brand-800 text-slate-300 text-sm font-medium rounded-lg whitespace-nowrap">Apr 2025 - Apr 2026</span>
-                        </div>
-                        <ul class="space-y-2 text-slate-400 text-sm leading-relaxed">
-                            <li class="flex items-start gap-3"><i class="fas fa-check text-brand-accent mt-1 text-xs"></i> Mengatur penerimaan bahan baku beras dan inspeksi QC awal (kadar air & patah).</li>
-                            <li class="flex items-start gap-3"><i class="fas fa-check text-brand-accent mt-1 text-xs"></i> Memastikan kelancaran alur stok ke area mesin penggilingan agar produksi optimal.</li>
-                            <li class="flex items-start gap-3"><i class="fas fa-check text-brand-accent mt-1 text-xs"></i> Mengawasi tata letak penyimpanan dan memimpin proses loading/outbound ke armada truk.</li>
-                            <li class="flex items-start gap-3"><i class="fas fa-check text-brand-accent mt-1 text-xs"></i> Merekap data harian & kalibrasi timbangan digital untuk menjaga akurasi stok gudang.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Exp 2 -->
-                <div class="relative pl-14 md:pl-16 mb-12 group" data-aos="fade-up">
-                    <div class="absolute left-[7px] md:left-[7px] top-1.5 w-4 h-4 bg-brand-950 border-[3px] border-brand-accent rounded-full z-10 group-hover:bg-brand-accent transition-colors duration-300 shadow-[0_0_10px_rgba(59,130,246,0.5)]"></div>
-                    <div class="tech-card p-6 md:p-8 rounded-2xl">
-                        <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4 gap-3">
-                            <div>
-                                <h4 class="text-xl font-bold text-white">Admin Transport & Planner Penjaluran</h4>
-                                <h5 class="text-brand-accent font-medium mt-1">PT Cianjur Alam Utama (Wings Group)</h5>
-                            </div>
-                            <span class="inline-block px-3 py-1 bg-brand-900 border border-brand-800 text-slate-300 text-sm font-medium rounded-lg whitespace-nowrap">Nov 2021 - Feb 2025</span>
-                        </div>
-                        <ul class="space-y-2 text-slate-400 text-sm leading-relaxed">
-                            <li class="flex items-start gap-3"><i class="fas fa-check text-brand-accent mt-1 text-xs"></i> Merencanakan rute harian untuk 50+ truk; memangkas waktu di jalan 15% & mencapai 95% <i>on-time delivery</i>.</li>
-                            <li class="flex items-start gap-3"><i class="fas fa-check text-brand-accent mt-1 text-xs"></i> Melacak pergerakan armada secara real-time via SAP ERP dan sistem TMS.</li>
-                            <li class="flex items-start gap-3"><i class="fas fa-check text-brand-accent mt-1 text-xs"></i> Verifikasi dokumen jalan (Delivery Order) dan merekap efisiensi pemakaian BBM operasional bulanan.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Exp 3 -->
-                <div class="relative pl-14 md:pl-16 mb-12 group" data-aos="fade-up">
-                    <div class="absolute left-[7px] md:left-[7px] top-1.5 w-4 h-4 bg-brand-950 border-[3px] border-brand-800 rounded-full z-10 group-hover:border-brand-accent transition-colors duration-300"></div>
-                    <div class="p-6 md:p-8 rounded-2xl border border-transparent hover:border-brand-800 hover:bg-brand-900/30 transition-all">
-                        <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-3 gap-3">
-                            <div>
-                                <h4 class="text-lg font-bold text-slate-200">Teknisi Handphone</h4>
-                                <h5 class="text-slate-400 text-sm font-medium mt-1">PT Unicom Care (Divisi Xiaomi)</h5>
-                            </div>
-                            <span class="text-slate-500 text-xs font-medium">Des 2020 - Okt 2021</span>
-                        </div>
-                        <p class="text-slate-400 text-sm leading-relaxed">Bertanggung jawab atas <i>troubleshooting</i> kerusakan hardware/software HP, melakukan Quality Control akhir unit servis, dan manajemen pencatatan stok <i>spare part</i>.</p>
-                    </div>
-                </div>
-
-                 <!-- Exp 4 -->
-                 <div class="relative pl-14 md:pl-16 group" data-aos="fade-up">
-                    <div class="absolute left-[7px] md:left-[7px] top-1.5 w-4 h-4 bg-brand-950 border-[3px] border-brand-800 rounded-full z-10 group-hover:border-brand-accent transition-colors duration-300"></div>
-                    <div class="p-6 md:p-8 rounded-2xl border border-transparent hover:border-brand-800 hover:bg-brand-900/30 transition-all">
-                        <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-3 gap-3">
-                            <div>
-                                <h4 class="text-lg font-bold text-slate-200">Design Graphic</h4>
-                                <h5 class="text-slate-400 text-sm font-medium mt-1">Yayasan Kaisar Padjajaran</h5>
-                            </div>
-                            <span class="text-slate-500 text-xs font-medium">Agu 2019 - Nov 2020</span>
-                        </div>
-                        <p class="text-slate-400 text-sm leading-relaxed">Memproduksi desain materi visual promosi yayasan dan melakukan proses editing untuk dokumentasi kegiatan (foto dan video).</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
     <!-- Pendidikan & Sertifikasi -->
     <section id="education" class="py-24 relative z-10 bg-brand-900/20 border-t border-brand-800">
@@ -770,6 +898,21 @@
         </div>
     </section>
 
+    <!-- Kontak -->
+    <section id="contact" class="py-20 relative z-10 border-t border-brand-800">
+        <div class="max-w-3xl mx-auto px-6 text-center">
+            <h2 class="text-sm font-bold uppercase mb-2">Kontak</h2>
+            <h3 class="text-3xl font-extrabold text-white mb-4">Mari berdiskusi</h3>
+            <p class="text-slate-400 mb-8">Saya terbuka untuk posisi di bidang pengembangan web, IT support, maupun operasional dan logistik.</p>
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="mailto:fachririzki1709@gmail.com" class="px-6 py-3 rounded-lg bg-brand-accent text-white font-bold hover:bg-blue-600 transition-colors"><i class="fas fa-envelope mr-2"></i>Kirim Email</a>
+                <a href="https://wa.me/6287814108782" target="_blank" rel="noopener" class="px-6 py-3 rounded-lg border border-brand-800 text-white font-bold hover:border-brand-accent transition-colors"><i class="fab fa-whatsapp mr-2"></i>WhatsApp</a>
+                <a href="https://linkedin.com/in/fachri-rizki-fadillah" target="_blank" rel="noopener" class="px-6 py-3 rounded-lg border border-brand-800 text-white font-bold hover:border-brand-accent transition-colors"><i class="fab fa-linkedin-in mr-2"></i>LinkedIn</a>
+            </div>
+            <p class="mt-6 text-sm text-slate-500">fachririzki1709@gmail.com · 0878-1410-8782</p>
+        </div>
+    </section>
+
     <!-- Footer -->
     <footer class="bg-brand-950 border-t border-brand-800 pt-16 pb-8 text-center md:text-left">
         <div class="max-w-6xl mx-auto px-6">
@@ -800,15 +943,191 @@
         </div>
     </footer>
 
-    <!-- AOS Script Initialize -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
     <script>
-        AOS.init({
-            duration: 800,
-            once: true,
-            offset: 50,
-            easing: 'ease-out-cubic'
+        document.documentElement.classList.add('js');
+        // Pembuka: ketuk untuk lewati, lalu angka pencapaian menghitung naik
+        const intro = document.getElementById('intro');
+        const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const nums = [...document.querySelectorAll('header dt')].map(el => {
+            const [, value, suffix] = el.textContent.match(/^(\d+)(.*)$/);
+            return { el, value: +value, suffix };
         });
+        let counted = false;
+        function countUp() {
+            if (counted) return;
+            counted = true;
+            const t0 = performance.now();
+            (function tick(now) {
+                const k = Math.min(Math.max((now - t0) / 1200, 0), 1), e = 1 - Math.pow(1 - k, 3);
+                nums.forEach(n => n.el.textContent = Math.round(n.value * e) + n.suffix);
+                if (k < 1) requestAnimationFrame(tick);
+            })(t0);
+        }
+        if (!calm) {
+            nums.forEach(n => n.el.textContent = '0' + n.suffix);
+            const timer = setTimeout(countUp, 2100);
+            intro.addEventListener('click', () => {
+                document.documentElement.classList.add('skip-intro');
+                clearTimeout(timer);
+                countUp();
+            });
+        }
+
+        const io = new IntersectionObserver(es => es.forEach(e => {
+            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        }), { threshold: 0.08 });
+        document.querySelectorAll('[data-aos]').forEach(el => io.observe(el));
+
+        document.querySelectorAll('.tech-card').forEach(c => c.addEventListener('pointermove', e => {
+            const r = c.getBoundingClientRect();
+            c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+            c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        }));
+
+        const sheetBtn = document.getElementById('load-sheet');
+        sheetBtn.addEventListener('click', () => {
+            const f = document.createElement('iframe');
+            f.src = sheetBtn.dataset.src; f.title = 'Excel Preview'; f.width = '100%'; f.height = '100%';
+            const box = sheetBtn.parentElement;
+            box.classList.remove('h-56'); box.classList.add('h-[500px]', 'md:h-[650px]', 'bg-white');
+            sheetBtn.replaceWith(f);
+        });
+
+        const bar = document.getElementById('progress');
+        addEventListener('scroll', () => {
+            bar.style.transform = 'scaleX(' + scrollY / (document.documentElement.scrollHeight - innerHeight) + ')';
+        }, { passive: true });
+
+        const btn = document.getElementById('menu-btn'), menu = document.getElementById('mobile-menu');
+        const toggle = open => { menu.classList.toggle('hidden', !open); btn.setAttribute('aria-expanded', open); };
+        btn.addEventListener('click', () => toggle(menu.classList.contains('hidden')));
+        menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
+    </script>
+    <script type="module">
+        // ===== Alur logistik 3D (canvas, tanpa library) =====
+        const cv = document.getElementById('flow-canvas');
+        const g = cv.getContext('2d');
+        const steps = [...document.querySelectorAll('.step')];
+        const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const PITCH = 0.58;
+        let W = 0, H = 0, S = 1, yaw = -0.42, ox = 0, oy = 0, seen = true;
+
+        const raw = (x, y, z) => {
+            const rx = x * Math.cos(yaw) - z * Math.sin(yaw);
+            const rz = x * Math.sin(yaw) + z * Math.cos(yaw);
+            return [rx, rz * Math.sin(PITCH) - y * Math.cos(PITCH), rz * Math.cos(PITCH) + y * Math.sin(PITCH)];
+        };
+        const P = (x, y, z) => { const p = raw(x, y, z); return [ox + p[0] * S, oy + p[1] * S]; };
+
+        function fit() {
+            const d = Math.min(devicePixelRatio || 1, 2);
+            W = cv.clientWidth; H = cv.clientHeight;
+            cv.width = W * d; cv.height = H * d;
+            g.setTransform(d, 0, 0, d, 0, 0);
+            yaw = W < 640 ? -1.02 : -0.42;          // layar sempit: konveyor dibuat diagonal
+            const pts = [];
+            for (const x of [-10, 11.2]) for (const y of [-.2, 2.8]) for (const z of [-2.8, 1.3]) pts.push(raw(x, y, z));
+            const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+            const mnx = Math.min(...xs), mxx = Math.max(...xs), mny = Math.min(...ys), mxy = Math.max(...ys);
+            S = Math.min((W - 12) / (mxx - mnx), (H - 24) / (mxy - mny));
+            ox = W / 2 - (mnx + mxx) / 2 * S;
+            oy = H / 2 - (mny + mxy) / 2 * S;
+        }
+
+        function poly(pts, fill, line) {
+            g.beginPath();
+            pts.forEach((p, i) => { const q = P(...p); i ? g.lineTo(...q) : g.moveTo(...q); });
+            g.closePath();
+            if (fill) { g.fillStyle = fill; g.fill(); }
+            if (line) { g.strokeStyle = line; g.lineWidth = 1; g.stroke(); }
+        }
+
+        const COL = {
+            slate: ['#64748b', '#475569', '#334155'],
+            dark:  ['#334155', '#1e293b', '#172033'],
+            blue:  ['#60a5fa', '#2563eb', '#1d4ed8'],
+            white: ['#f1f5f9', '#cbd5e1', '#94a3b8'],
+        };
+        // Balok 3D: hanya sisi yang menghadap kamera yang digambar
+        function box(x, y, z, w, h, d, c) {
+            const a = x - w / 2, b = x + w / 2, e = z - d / 2, f = z + d / 2, t = y + h;
+            const edge = 'rgba(226,232,240,.18)';
+            const sx = Math.sin(yaw) > 0 ? b : a;
+            poly([[sx, y, e], [sx, y, f], [sx, t, f], [sx, t, e]], c[2], edge);
+            poly([[a, y, f], [b, y, f], [b, t, f], [a, t, f]], c[1], edge);
+            poly([[a, t, e], [b, t, e], [b, t, f], [a, t, f]], c[0], edge);
+        }
+
+        const X0 = -9, X1 = 7.2, N = 6, SPEED = 1.7, LEN = X1 - X0;
+        let active = -1;
+
+        function draw(t) {
+            g.clearRect(0, 0, W, H);
+            // lantai grid
+            g.lineWidth = 1;
+            for (let x = -10; x <= 11; x += 1.5) poly([[x, -.2, -2.8], [x, -.2, 1.6]], null, 'rgba(148,163,184,.09)');
+            for (let z = -2.8; z <= 1.7; z += 1.1) poly([[-10, -.2, z], [11.2, -.2, z]], null, 'rgba(148,163,184,.09)');
+
+            // rak gudang di belakang konveyor
+            for (let x = .6; x <= 4.6; x += 1.3) {
+                for (let lv = 0; lv < 3; lv++) {
+                    box(x, lv * .8 - .2, -2.1, 1.15, .08, .9, COL.dark);
+                    if ((lv + Math.round(x)) % 3) box(x, lv * .8 - .12, -2.1, .7, .55, .6, COL.slate);
+                }
+            }
+            // tiang belakang gerbang
+            [-7, -2.5].forEach(x => box(x, -.2, -.95, .14, 2, .14, COL.dark));
+            // konveyor
+            box((X0 + X1) / 2, 0, 0, LEN, .3, 1.3, COL.dark);
+            for (let x = X0 + (t * SPEED % 1); x < X1; x += 1) poly([[x, .31, -.6], [x, .31, .6]], null, 'rgba(96,165,250,.28)');
+
+            // paket, digambar dari belakang ke depan
+            for (let i = N - 1; i >= 0; i--) {
+                const u = (t * SPEED + i * LEN / N) % LEN;
+                const x = X0 + u;
+                const checked = x > -2.5;
+                g.globalAlpha = Math.min(1, u * 1.5, (LEN - u) * 1.5);
+                box(x, .31, 0, .85, .75, .85, checked ? COL.blue : COL.slate);
+                poly([[x - .12, 1.065, -.42], [x + .12, 1.065, -.42], [x + .12, 1.065, .42], [x - .12, 1.065, .42]], 'rgba(255,255,255,.3)');
+                g.globalAlpha = 1;
+            }
+
+            // sinar pemindai QC
+            const scan = .45 + Math.abs(Math.sin(t * 2.4)) * .9;
+            poly([[-2.5, scan, -.95], [-2.5, scan, .95]], null, '#22d3ee');
+            poly([[-2.5, .3, -.95], [-2.5, scan, -.95], [-2.5, scan, .95], [-2.5, .3, .95]], 'rgba(34,211,238,.10)');
+            [-7, -2.5].forEach(x => {
+                box(x, -.2, .95, .14, 2, .14, COL.slate);
+                box(x, 1.8, 0, .3, .16, 2.04, x === -2.5 ? COL.blue : COL.slate);
+            });
+
+            // truk
+            const wheel = (x, z) => {
+                const ring = r => Array.from({ length: 18 }, (_, k) => [x + Math.cos(k / 18 * 6.283) * r, .12 + Math.sin(k / 18 * 6.283) * r, z]);
+                poly(ring(.34), '#020617', '#475569'); poly(ring(.13), '#64748b');
+            };
+            box(8.9, .2, 0, 3.6, .15, 1.4, COL.dark);
+            box(8.5, .35, 0, 2.6, 1.6, 1.5, COL.white);
+            box(10.45, .35, 0, 1, 1.15, 1.4, COL.blue);
+            [7.7, 9, 10.5].forEach(x => wheel(x, .8));
+        }
+
+        function frame(now) {
+            if (!still) requestAnimationFrame(frame);
+            if (!seen) return;
+            const t = still ? 2 : now / 1000;
+            draw(t);
+            // sorot tahap yang sedang dilewati satu paket acuan
+            const x = X0 + (t * SPEED) % LEN;
+            const s = x < -4.5 ? 0 : x < 0 ? 1 : x < 5 ? 2 : 3;
+            if (s !== active) { active = s; steps.forEach((el, i) => el.classList.toggle('on', i === s)); }
+        }
+
+        new ResizeObserver(() => { fit(); draw(2); }).observe(cv);
+        new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(cv);
+        fit();
+        requestAnimationFrame(frame);
     </script>
 </body>
 </html>
